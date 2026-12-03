@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "path": "/intents/reservierung-als-bezahlt-abhaken",
+      "label": "Reservierung als bezahlt abhaken",
+      "description": "Reservierung per Code finden und als bezahlt abhaken",
+      "file": "src/pages/intents/ReservierungAlsBezahltAbhakenPage.tsx",
+      "summary": "/**\n * Reservierung als bezahlt abhaken — 3-Schritt-Wizard für die Abendkasse.\n * Steps: 1) Reservierung per Code wählen → 2) Gesamtpreis und Plätze prüfen → 3) Als bezahlt abhaken (Prüfen & bestätigen).\n * Reads: reservierungen. Writes: reservierungen (status=bezahlt, bezahlt_am=jetzt) über den Flow-Hook.\n * Composes: IntentWizardShell, EntitySelectStep, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    },
+    {
+      "path": "/intents/reservierung-stornieren",
+      "label": "Reservierung stornieren",
+      "description": "Reservierung stornieren, damit die Plätze wieder frei werden",
+      "file": "src/pages/intents/ReservierungStornierenPage.tsx",
+      "summary": "/**\n * Reservierung stornieren — 3-Schritt-Wizard.\n * Steps: 1) Reservierung mit Status „Reserviert“ auswählen → 2) Stornierung bestätigen → 3) Prüfen & stornieren.\n * Reads: reservierungen, reservierte_plaetze. Writes: reservierungen (status), reservierte_plaetze (status) — via the flow hook.\n * Composes: IntentWizardShell, EntitySelectStep, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    }
+  ],
+  "unregistered_pages": []
+}

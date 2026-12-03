@@ -45,15 +45,15 @@
           "entity": "reservierungen",
           "op": "create",
           "fields": [
-            "auffuehrung",
-            "besucher_firstname",
-            "besucher_lastname",
             "email",
+            "freunde",
             "telefon",
-            "reservierungscode",
-            "anzahl_erwachsene",
+            "auffuehrung",
             "anzahl_ermaessigt",
-            "freunde"
+            "anzahl_erwachsene",
+            "besucher_lastname",
+            "reservierungscode",
+            "besucher_firstname"
           ],
           "preset_fields": {
             "status": "reserviert"
@@ -64,10 +64,10 @@
           "entity": "reservierte_plaetze",
           "op": "create",
           "fields": [
-            "reservierung",
-            "auffuehrung",
             "reihe",
+            "auffuehrung",
             "platznummer",
+            "reservierung",
             "preiskategorie"
           ],
           "preset_fields": {

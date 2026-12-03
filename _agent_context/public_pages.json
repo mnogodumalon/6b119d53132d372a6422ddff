@@ -1,4 +1,33 @@
 {
   "version": 1,
-  "pages": []
+  "pages": [
+    {
+      "slug": "plaetze-reservieren",
+      "type": "custom",
+      "entity": "reservierungen",
+      "title": "Plaetze reservieren",
+      "published": true,
+      "fields": [
+        "auffuehrung",
+        "besucher_firstname",
+        "besucher_lastname",
+        "email",
+        "telefon",
+        "reservierungscode",
+        "anzahl_erwachsene",
+        "anzahl_ermaessigt",
+        "freunde"
+      ],
+      "policy": null
+    },
+    {
+      "slug": "startseite-freie-plaetze",
+      "type": "custom",
+      "entity": "auffuehrungen",
+      "title": "Startseite freie plaetze",
+      "published": true,
+      "fields": [],
+      "policy": null
+    }
+  ]
 }

@@ -49,15 +49,11 @@ export const PAGES: Record<string, PageSpec> = {
         "entity": "reservierungen",
         "fields": [
           {
-            "key": "besucher_firstname",
-            "required": true
-          },
-          {
-            "key": "besucher_lastname",
-            "required": true
-          },
-          {
             "key": "email",
+            "required": false
+          },
+          {
+            "key": "freunde",
             "required": false
           },
           {
@@ -65,8 +61,12 @@ export const PAGES: Record<string, PageSpec> = {
             "required": false
           },
           {
-            "key": "freunde",
-            "required": false
+            "key": "besucher_lastname",
+            "required": true
+          },
+          {
+            "key": "besucher_firstname",
+            "required": true
           }
         ],
         "systemFields": [],
