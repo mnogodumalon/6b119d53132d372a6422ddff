@@ -1,4 +1,4 @@
-// block-brief: d2ae2d299654
+// block-brief: c8d218677176
 import type { UnitsBlockContract } from '@/lib/journey/usePublicEntry';
 import { IconX, IconCheck } from '@tabler/icons-react';
 
