@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "plaetze-reservieren",
+      "component": "designed/PlaetzeReservieren",
+      "title": "Plaetze reservieren",
+      "endpoints": [
+        {
+          "entity": "auffuehrungen",
+          "op": "list",
+          "fields": [
+            "titel",
+            "beginn",
+            "ort",
+            "anzahl_plaetze",
+            "preis_erwachsene",
+            "preis_ermaessigt",
+            "hinweis"
+          ],
+          "scope": "r.v_beginn > now()",
+          "scope_description": "Beginn nach jetzt"
+        },
+        {
+          "entity": "reservierte_plaetze",
+          "op": "list",
+          "fields": [
+            "auffuehrung",
+            "reihe",
+            "platznummer",
+            "status"
+          ],
+          "purpose": "availability",
+          "availability_fields": [
+            "auffuehrung",
+            "reihe",
+            "platznummer",
+            "status"
+          ],
+          "scope": "r.v_status == 'aktiv'",
+          "scope_description": "Status ist „Aktiv“",
+          "max_records": 500
+        },
+        {
+          "entity": "reservierungen",
+          "op": "create",
+          "fields": [
+            "auffuehrung",
+            "besucher_firstname",
+            "besucher_lastname",
+            "email",
+            "telefon",
+            "reservierungscode",
+            "anzahl_erwachsene",
+            "anzahl_ermaessigt",
+            "freunde"
+          ],
+          "preset_fields": {
+            "status": "reserviert"
+          },
+          "main": true
+        },
+        {
+          "entity": "reservierte_plaetze",
+          "op": "create",
+          "fields": [
+            "reservierung",
+            "auffuehrung",
+            "reihe",
+            "platznummer",
+            "preiskategorie"
+          ],
+          "preset_fields": {
+            "status": "aktiv"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "startseite-freie-plaetze",
+      "component": "designed/StartseiteFreiePlaetze",
+      "title": "Startseite freie plaetze",
+      "endpoints": [
+        {
+          "entity": "auffuehrungen",
+          "op": "list",
+          "fields": [
+            "titel",
+            "beginn",
+            "ort",
+            "anzahl_plaetze"
+          ],
+          "scope": "r.v_beginn > now()",
+          "scope_description": "Beginn nach jetzt"
+        },
+        {
+          "entity": "reservierte_plaetze",
+          "op": "list",
+          "fields": [
+            "auffuehrung",
+            "reihe",
+            "platznummer"
+          ],
+          "purpose": "availability",
+          "availability_fields": [
+            "auffuehrung",
+            "reihe",
+            "platznummer"
+          ],
+          "scope": "r.v_status == 'aktiv'",
+          "scope_description": "Status ist „Aktiv“",
+          "max_records": 500
+        }
+      ]
+    }
+  ]
+}

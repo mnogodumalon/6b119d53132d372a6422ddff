@@ -1,0 +1,36 @@
+{
+  "pages": {
+    "en": {
+      "Als bezahlt abhaken": "Mark as paid",
+      "An der Abendkasse offen": "Due at the box office",
+      "Bei {0} ist die Abholfrist abgelaufen — „{1}“ hat noch {2} freie Plätze.": "For {0} the pickup deadline has passed — \"{1}\" still has {2} free seats.",
+      "Bezahlt": "Paid",
+      "Bezahlt abhaken": "Mark as paid",
+      "Code, Name oder E-Mail eingeben — die Suche gilt für alle Abende": "Enter code, name or email — the search covers all evenings",
+      "Freie Plätze": "Free seats",
+      "Für diese Auswahl gibt es keine Reservierungen.": "There are no reservations for this selection.",
+      "Keine Reservierung mit diesem Code gefunden.": "No reservation found with this code.",
+      "Lege die erste Aufführung an, dann erscheint hier die Belegung.": "Create the first performance, then the occupancy will appear here.",
+      "Neue Reservierung": "New reservation",
+      "Nichts offen — nächste Aufführung: „{0}“": "Nothing due — next performance: \"{0}\"",
+      "Nichts offen.": "Nothing due.",
+      "Noch keine Reservierungen eingegangen.": "No reservations received yet.",
+      "Nächste Aufführung „{0}“, {1} — noch {2} Plätze frei, {3} zahlen an der Abendkasse.": "Next performance \"{0}\", {1} — {2} seats still free, {3} paying at the box office.",
+      "Nächste Aufführung „{0}“, {1} — noch {2} Plätze frei.": "Next performance \"{0}\", {1} — {2} seats still free.",
+      "Reservierung prüfen": "Check reservation",
+      "Reservierungen — {0}": "Reservations — {0}",
+      "Reservierungscode": "Reservation code",
+      "Storniert": "Cancelled",
+      "Storniert / verfallen": "Cancelled / expired",
+      "Suchergebnisse": "Search results",
+      "Verfallen": "Expired",
+      "Zahlung offen": "Payment due",
+      "Zuletzt reserviert": "Recently reserved",
+      "frei": "free",
+      "{0} Platz": "{0} seat",
+      "{0} Plätze": "{0} seats",
+      "{0} nicht abgeholt — die Plätze verfallen {1} Minuten vor Beginn.": "{0} not picked up — the seats expire {1} minutes before start."
+    }
+  },
+  "v": 1
+}

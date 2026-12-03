@@ -1,0 +1,32 @@
+{
+  "entities": {
+    "Aufführungen": {
+      "placeholders_set": 7,
+      "defaults_keys": [
+        "beginn"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es sich um Stammdaten ohne Rechenkette handelt und es keine Datumspaare oder Preis-Lookups gibt."
+    },
+    "Reservierungen": {
+      "placeholders_set": 11,
+      "defaults_keys": [
+        "anzahl_erwachsene",
+        "anzahl_ermaessigt",
+        "status"
+      ],
+      "computed_keys": [
+        "gesamtpreis"
+      ],
+      "reason": "Gesamtpreis ergibt sich aus den Anzahlen mal den über die Aufführung erreichbaren Preisen für Erwachsene und ermäßigt."
+    },
+    "Reservierte Plätze": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Der Preis hängt von der Preiskategorie ab (Erwachsene oder ermäßigt), das erfordert eine Fallunterscheidung, die die Formelsprache nicht kennt, daher keine Formel."
+    }
+  }
+}
