@@ -356,7 +356,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="auffuehrung">{labelFor('auffuehrung')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="auffuehrung"
-          placeholder="Welche Aufführung?"
+          placeholder=""
           items={auffuehrungenListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('auffuehrungen', r.fields as Record<string, unknown>) || r.record_id,
@@ -376,7 +376,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="besucher_firstname">{labelFor('besucher_firstname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="besucher_firstname"
-          placeholder="z. B. Anna"
+          placeholder=""
           value={fields.besucher_firstname ?? ''}
           onChange={e => setFields(f => ({ ...f, besucher_firstname: e.target.value }))}
           required
@@ -391,7 +391,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="besucher_lastname">{labelFor('besucher_lastname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="besucher_lastname"
-          placeholder="z. B. Müller"
+          placeholder=""
           value={fields.besucher_lastname ?? ''}
           onChange={e => setFields(f => ({ ...f, besucher_lastname: e.target.value }))}
           required
@@ -408,7 +408,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
           id="email"
           type="email"
           inputMode="email"
-          placeholder="z. B. anna@beispiel.de"
+          placeholder=""
           value={fields.email ?? ''}
           onChange={e => setFields(f => ({ ...f, email: e.target.value }))}
         />
@@ -432,7 +432,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="reservierungscode">{labelFor('reservierungscode')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="reservierungscode"
-          placeholder="z. B. RES-2026-001"
+          placeholder=""
           value={fields.reservierungscode ?? ''}
           onChange={e => setFields(f => ({ ...f, reservierungscode: e.target.value }))}
           required
@@ -451,7 +451,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'anzahl_erwachsene')}
-          placeholder="z. B. 2"
+          placeholder=""
           value={fields.anzahl_erwachsene !== undefined ? fields.anzahl_erwachsene : (computedValues['anzahl_erwachsene'] ?? '')}
           onChange={e => setFields(f => ({ ...f, anzahl_erwachsene: clampNumberValue(formEnhancements, 'anzahl_erwachsene', e.target.value) }))}
         />
@@ -466,7 +466,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'anzahl_ermaessigt')}
-          placeholder="z. B. 1"
+          placeholder=""
           value={fields.anzahl_ermaessigt !== undefined ? fields.anzahl_ermaessigt : (computedValues['anzahl_ermaessigt'] ?? '')}
           onChange={e => setFields(f => ({ ...f, anzahl_ermaessigt: clampNumberValue(formEnhancements, 'anzahl_ermaessigt', e.target.value) }))}
         />
@@ -481,7 +481,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'gesamtpreis')}
-          placeholder="z. B. 48,50"
+          placeholder=""
           value={fields.gesamtpreis !== undefined ? fields.gesamtpreis : (computedValues['gesamtpreis'] ?? '')}
           onChange={e => setFields(f => ({ ...f, gesamtpreis: clampNumberValue(formEnhancements, 'gesamtpreis', e.target.value) }))}
         />
@@ -492,7 +492,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="freunde">{labelFor('freunde')}</Label>
         <Textarea
           id="freunde"
-          placeholder="Ein Name pro Zeile"
+          placeholder=""
           value={fields.freunde ?? ''}
           onChange={e => setFields(f => ({ ...f, freunde: e.target.value }))}
           rows={3}
@@ -566,7 +566,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="bezahlt_am">{labelFor('bezahlt_am')}</Label>
         <DatePicker
           id="bezahlt_am"
-          placeholder="Wann wurde bezahlt?"
+          placeholder=""
           mode="datetime"
           value={fields.bezahlt_am ?? null}
           onChange={v => setFields(f => ({ ...f, bezahlt_am: v ?? undefined }))}
@@ -578,7 +578,7 @@ export function ReservierungenDialog({ open, onClose, onSubmit, defaultValues, r
         <Label htmlFor="bemerkung">{labelFor('bemerkung')}</Label>
         <Textarea
           id="bemerkung"
-          placeholder="Besondere Wünsche oder Hinweise"
+          placeholder=""
           value={fields.bemerkung ?? ''}
           onChange={e => setFields(f => ({ ...f, bemerkung: e.target.value }))}
           rows={3}

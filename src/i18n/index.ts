@@ -1891,7 +1891,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "freunde": "Friends' Names",
           "status": "Status",
           "bezahlt_am": "Paid On",
-          "bemerkung": "Remark"
+          "bemerkung": "Remarks"
         },
         "lookups": {
           "status": {
@@ -1916,7 +1916,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
         },
         "lookups": {
           "preiskategorie": {
-            "erwachsene": "Adult",
+            "erwachsene": "Adults",
             "ermaessigt": "Reduced"
           },
           "status": {

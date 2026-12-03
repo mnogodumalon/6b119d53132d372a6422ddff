@@ -767,7 +767,8 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
         // S2-3: the children's own reference to the shown record — the page's, never asked
         ...(C.subjectRef && subjectRef.current ? { [C.subjectRef]: subjectRef.current.id } : {}) }),
       link: { ...(C.ref ? { [C.ref]: 'entry' } : {}), ...(C.parentRef ? { [C.parentRef]: 'parent' } : {}) },
-      review: () => it.rows,
+      // no `review` here: the designed page lists each entry in its review itself, with its „Ändern“ step — the
+      // step's own rows stood there a second time (live theater build 3: two seats read as four blocks)
     } as PlanStep)) : []),
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [E, spec, linkedId, visitor, items]);
@@ -997,14 +998,17 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
   };
   // F17: a sum over the positions — every entry taken plus the editor when it is filled (it counts as one more)
   const liveRows = [...items.map(it => it.values), ...(C && cKeys.some(k => !isEmptyValue(childForm.values[k])) ? [childForm.values as Record<string, unknown>] : [])];
-  const previews = useMemo(() => (spec.previews ?? []).map(p => ({ field: p.field, value: computeTree(p.tree, liveRows, form.values) })),
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  [spec.previews, spec.shownRef, subject, form.values, items, C, cKeys, childForm.values, cPickList.records]);
   // custom-block spec, step 1: the derived values as the visitor sees them now; the send computes them again
   // from what it sends (`derivedNow`), never from this copy
   const derived = useMemo(() => (spec.derived ?? []).map(d => ({ field: d.field, value: computeTree(d.tree, liveRows, form.values) })),
   // eslint-disable-next-line react-hooks/exhaustive-deps
   [spec.derived, spec.shownRef, subject, form.values, items, C, cKeys, childForm.values, cPickList.records]);
+  // a preview may read what the page computes (live theater build 3: the total from the counted price categories)
+  const previews = useMemo(() => {
+    const values = { ...form.values, ...Object.fromEntries(derived.map(d => [d.field, d.value])) } as Record<string, unknown>;
+    return (spec.previews ?? []).map(p => ({ field: p.field, value: computeTree(p.tree, liveRows, values) }));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spec.previews, spec.shownRef, subject, form.values, items, C, cKeys, childForm.values, cPickList.records, derived]);
   const derivedNow = (): Record<string, unknown> => Object.fromEntries((spec.derived ?? []).map(d => [
     d.field, computeTree(d.tree, itemsRef.current.map(it => it.values), form.payload() as Record<string, unknown>) ?? 0]));
 

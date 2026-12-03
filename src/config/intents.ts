@@ -43,8 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/reservierung-als-bezahlt-abhaken', label: { de: 'Reservierung als bezahlt abhaken', en: 'Mark reservation as paid' }, icon: IconCashRegister, description: 'Reservierung per Code finden und als bezahlt abhaken' },
-  { path: '/intents/reservierung-stornieren', label: { de: 'Reservierung stornieren', en: 'Cancel reservation' }, icon: IconCalendarX, description: 'Reservierung stornieren, damit die Plätze wieder frei werden' },
+  { path: '/intents/reservierung-als-bezahlt-abhaken', label: { de: 'Reservierung als bezahlt abhaken', en: 'Mark reservation as paid' }, icon: IconCashRegister, description: { de: 'Reservierung per Code finden und als bezahlt abhaken', en: 'Find reservation by code and check it off as paid' } },
+  { path: '/intents/reservierung-stornieren', label: { de: 'Reservierung stornieren', en: 'Cancel reservation' }, icon: IconCalendarX, description: { de: 'Reservierung stornieren, damit die Plätze wieder frei werden', en: 'Cancel reservation to release the seats again' } },
   // </custom:intents>
 ];
 
@@ -64,5 +64,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-03T16:50:24+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

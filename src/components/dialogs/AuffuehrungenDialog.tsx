@@ -299,7 +299,7 @@ export function AuffuehrungenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="titel">{labelFor('titel')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="titel"
-          placeholder="z. B. Der zerbrochne Krug"
+          placeholder=""
           value={fields.titel ?? ''}
           onChange={e => setFields(f => ({ ...f, titel: e.target.value }))}
           required
@@ -314,7 +314,7 @@ export function AuffuehrungenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="beginn">{labelFor('beginn')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="beginn"
-          placeholder="Wann beginnt die Aufführung?"
+          placeholder=""
           mode="datetime"
           value={fields.beginn ?? null}
           onChange={v => setFields(f => ({ ...f, beginn: v ?? undefined }))}
@@ -330,7 +330,7 @@ export function AuffuehrungenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="ort">{labelFor('ort')}</Label>
         <Input
           id="ort"
-          placeholder="z. B. Stadttheater, Großes Haus"
+          placeholder=""
           value={fields.ort ?? ''}
           onChange={e => setFields(f => ({ ...f, ort: e.target.value }))}
         />
@@ -345,7 +345,7 @@ export function AuffuehrungenDialog({ open, onClose, onSubmit, defaultValues, re
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'anzahl_plaetze')}
-          placeholder="z. B. 250"
+          placeholder=""
           value={fields.anzahl_plaetze !== undefined ? fields.anzahl_plaetze : (computedValues['anzahl_plaetze'] ?? '')}
           onChange={e => setFields(f => ({ ...f, anzahl_plaetze: clampNumberValue(formEnhancements, 'anzahl_plaetze', e.target.value) }))}
         />
@@ -363,7 +363,7 @@ export function AuffuehrungenDialog({ open, onClose, onSubmit, defaultValues, re
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'preis_erwachsene')}
-          placeholder="z. B. 24,00"
+          placeholder=""
           value={fields.preis_erwachsene !== undefined ? fields.preis_erwachsene : (computedValues['preis_erwachsene'] ?? '')}
           onChange={e => setFields(f => ({ ...f, preis_erwachsene: clampNumberValue(formEnhancements, 'preis_erwachsene', e.target.value) }))}
         />
@@ -381,7 +381,7 @@ export function AuffuehrungenDialog({ open, onClose, onSubmit, defaultValues, re
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'preis_ermaessigt')}
-          placeholder="z. B. 15,00"
+          placeholder=""
           value={fields.preis_ermaessigt !== undefined ? fields.preis_ermaessigt : (computedValues['preis_ermaessigt'] ?? '')}
           onChange={e => setFields(f => ({ ...f, preis_ermaessigt: clampNumberValue(formEnhancements, 'preis_ermaessigt', e.target.value) }))}
         />
@@ -395,7 +395,7 @@ export function AuffuehrungenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="hinweis">{labelFor('hinweis')}</Label>
         <Textarea
           id="hinweis"
-          placeholder="Besonderheiten zur Aufführung"
+          placeholder=""
           value={fields.hinweis ?? ''}
           onChange={e => setFields(f => ({ ...f, hinweis: e.target.value }))}
           rows={3}

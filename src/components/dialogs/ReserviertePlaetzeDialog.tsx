@@ -385,7 +385,7 @@ export function ReserviertePlaetzeDialog({ open, onClose, onSubmit, defaultValue
         <Label htmlFor="reservierung">{labelFor('reservierung')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="reservierung"
-          placeholder="Welche Reservierung?"
+          placeholder=""
           items={((pid) => (pid ? reservierungenListAll.filter(r => extractRecordId(r.fields.auffuehrung) === pid) : reservierungenListAll))(extractRecordId(fields.auffuehrung)).map(r => ({
             id: r.record_id,
             label: displayNameOf('reservierungen', r.fields as Record<string, unknown>) || r.record_id,
@@ -405,7 +405,7 @@ export function ReserviertePlaetzeDialog({ open, onClose, onSubmit, defaultValue
         <Label htmlFor="auffuehrung">{labelFor('auffuehrung')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="auffuehrung"
-          placeholder="Welche Aufführung?"
+          placeholder=""
           items={auffuehrungenListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('auffuehrungen', r.fields as Record<string, unknown>) || r.record_id,
@@ -429,7 +429,7 @@ export function ReserviertePlaetzeDialog({ open, onClose, onSubmit, defaultValue
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'reihe')}
-          placeholder="z. B. 7"
+          placeholder=""
           value={fields.reihe !== undefined ? fields.reihe : (computedValues['reihe'] ?? '')}
           onChange={e => setFields(f => ({ ...f, reihe: clampNumberValue(formEnhancements, 'reihe', e.target.value) }))}
         />
@@ -447,7 +447,7 @@ export function ReserviertePlaetzeDialog({ open, onClose, onSubmit, defaultValue
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'platznummer')}
-          placeholder="z. B. 12"
+          placeholder=""
           value={fields.platznummer !== undefined ? fields.platznummer : (computedValues['platznummer'] ?? '')}
           onChange={e => setFields(f => ({ ...f, platznummer: clampNumberValue(formEnhancements, 'platznummer', e.target.value) }))}
         />
@@ -501,7 +501,7 @@ export function ReserviertePlaetzeDialog({ open, onClose, onSubmit, defaultValue
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'preis')}
-          placeholder="z. B. 24,50"
+          placeholder=""
           value={fields.preis !== undefined ? fields.preis : (computedValues['preis'] ?? '')}
           onChange={e => setFields(f => ({ ...f, preis: clampNumberValue(formEnhancements, 'preis', e.target.value) }))}
         />
